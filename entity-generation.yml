@@ -1,0 +1,50 @@
+project:
+  namespace: 'Platy.AdventureWorks.Repository'
+  directory: .\
+  nullable: true
+  fileScopedNamespace: true
+database:
+  provider: SqlServer
+  # config name to read the connection string from the user secrets file
+  #connectionName: 'AdventureWorksDb'
+  # the user secret identifier, can be shared with .net core project
+  #userSecretsId: 'cbd8507e-7f3e-4f55-963b-1bbf9e24c26b'
+  connectionString: 'Server=localhost,1433;Database=AdventureWorks;User Id=sa;Password=Test123Test*;Encrypt=false'
+  schemas:
+    - HumanResources
+    - Person
+    - Production
+    - Purchasing
+    - Sales
+  # exclude tables or columns: Changed in v7.x
+  exclude:
+    # list of expressions for tables to exclude, source is Schema.TableName
+    tables:
+      - exact: Production.Document
+    # list of expressions for columns to exclude, source is Schema.TableName.ColumnName
+    columns:
+      - exact: Person.Address.SpatialLocation
+
+data:
+  entity:
+    namespace: '{Project.Namespace}.Data.Entities'
+    directory: '{Project.Directory}\Data\Entities'
+    document: true
+    entityNaming: Singular
+    relationshipNaming: Plural
+    mappingAttributes: true
+    prefixWithSchemaName: false
+    renaming:
+      # list of regular expressions to clean property names
+      properties:
+        - ^{Table.Name}(?=Id|Name)
+script:
+  # collection script template with current Model as a variable
+  # collection of script template with current Entity as a variable
+  entity:
+    - templatePath: '.\templates\yaml-entity.csx'           # path to script file
+      fileName: '{Entity.Name}.txt'               # filename to save script output
+      directory: '{Project.Directory}\cmd'   # directory to save script output
+      baseClass: DomainEntity
+      overwrite: true                                  # overwrite existing file
+      merge: true

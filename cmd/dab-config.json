@@ -1,0 +1,3616 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v1.7.83/dab.draft.schema.json",
+  "data-source": {
+    "database-type": "mssql",
+    "connection-string": "Server=localhost,1433;Database=AdventureWorks;User Id=sa;Password=Test123Test*;Encrypt=false",
+    "options": {
+      "set-session-context": false
+    }
+  },
+  "runtime": {
+    "rest": {
+      "enabled": true,
+      "path": "/api",
+      "request-body-strict": true
+    },
+    "graphql": {
+      "enabled": false,
+      "path": "/graphql",
+      "allow-introspection": true
+    },
+    "mcp": {
+      "enabled": false,
+      "path": "/mcp"
+    },
+    "host": {
+      "cors": {
+        "origins": [],
+        "allow-credentials": false
+      },
+      "authentication": {
+        "provider": "StaticWebApps"
+      },
+      "mode": "development"
+    }
+  },
+  "entities": {
+
+    "AddressType": {
+      "source": {
+        "object": "Person.AddressType",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "AddressTypeID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "AddressType",
+          "plural": "AddressTypes"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "BillOfMaterials": {
+      "source": {
+        "object": "Production.BillOfMaterials",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BillOfMaterialsID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductAssemblyID",
+          "primary-key": false
+        },
+        {
+          "name": "ComponentID",
+          "primary-key": false
+        },
+        {
+          "name": "StartDate",
+          "primary-key": false
+        },
+        {
+          "name": "EndDate",
+          "primary-key": false
+        },
+        {
+          "name": "UnitMeasureCode",
+          "primary-key": false
+        },
+        {
+          "name": "BOMLevel",
+          "primary-key": false
+        },
+        {
+          "name": "PerAssemblyQty",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "BillOfMaterials",
+          "plural": "BillOfMaterials"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "BusinessEntity": {
+      "source": {
+        "object": "Person.BusinessEntity",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "BusinessEntity",
+          "plural": "BusinessEntities"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "BusinessEntityAddress": {
+      "source": {
+        "object": "Person.BusinessEntityAddress",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "AddressID",
+          "primary-key": true
+        },
+        {
+          "name": "AddressTypeID",
+          "primary-key": true
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "BusinessEntityAddress",
+          "plural": "BusinessEntityAddresses"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "BusinessEntityContact": {
+      "source": {
+        "object": "Person.BusinessEntityContact",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "PersonID",
+          "primary-key": true
+        },
+        {
+          "name": "ContactTypeID",
+          "primary-key": true
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "BusinessEntityContact",
+          "plural": "BusinessEntityContacts"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ContactType": {
+      "source": {
+        "object": "Person.ContactType",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ContactTypeID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ContactType",
+          "plural": "ContactTypes"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "CountryRegion": {
+      "source": {
+        "object": "Person.CountryRegion",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "CountryRegionCode",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "CountryRegion",
+          "plural": "CountryRegions"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "CountryRegionCurrency": {
+      "source": {
+        "object": "Sales.CountryRegionCurrency",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "CountryRegionCode",
+          "primary-key": true
+        },
+        {
+          "name": "CurrencyCode",
+          "primary-key": true
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "CountryRegionCurrency",
+          "plural": "CountryRegionCurrencies"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "CreditCard": {
+      "source": {
+        "object": "Sales.CreditCard",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "CreditCardID",
+          "primary-key": true
+        },
+        {
+          "name": "CardType",
+          "primary-key": false
+        },
+        {
+          "name": "CardNumber",
+          "primary-key": false
+        },
+        {
+          "name": "ExpMonth",
+          "primary-key": false
+        },
+        {
+          "name": "ExpYear",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "CreditCard",
+          "plural": "CreditCards"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Culture": {
+      "source": {
+        "object": "Production.Culture",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "CultureID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Culture",
+          "plural": "Cultures"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Currency": {
+      "source": {
+        "object": "Sales.Currency",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "CurrencyCode",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Currency",
+          "plural": "Currencies"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "CurrencyRate": {
+      "source": {
+        "object": "Sales.CurrencyRate",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "CurrencyRateID",
+          "primary-key": true
+        },
+        {
+          "name": "CurrencyRateDate",
+          "primary-key": false
+        },
+        {
+          "name": "FromCurrencyCode",
+          "primary-key": false
+        },
+        {
+          "name": "ToCurrencyCode",
+          "primary-key": false
+        },
+        {
+          "name": "AverageRate",
+          "primary-key": false
+        },
+        {
+          "name": "EndOfDayRate",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "CurrencyRate",
+          "plural": "CurrencyRates"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Customer": {
+      "source": {
+        "object": "Sales.Customer",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "CustomerID",
+          "primary-key": true
+        },
+        {
+          "name": "PersonID",
+          "primary-key": false
+        },
+        {
+          "name": "StoreID",
+          "primary-key": false
+        },
+        {
+          "name": "TerritoryID",
+          "primary-key": false
+        },
+        {
+          "name": "AccountNumber",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Customer",
+          "plural": "Customers"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Department": {
+      "source": {
+        "object": "HumanResources.Department",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "DepartmentID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "GroupName",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Department",
+          "plural": "Departments"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "EmailAddress": {
+      "source": {
+        "object": "Person.EmailAddress",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "EmailAddressID",
+          "primary-key": true
+        },
+        {
+          "name": "EmailAddress",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "EmailAddress",
+          "plural": "EmailAddresses"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+   
+    "EmployeeDepartmentHistory": {
+      "source": {
+        "object": "HumanResources.EmployeeDepartmentHistory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "DepartmentID",
+          "primary-key": true
+        },
+        {
+          "name": "ShiftID",
+          "primary-key": true
+        },
+        {
+          "name": "StartDate",
+          "primary-key": true
+        },
+        {
+          "name": "EndDate",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "EmployeeDepartmentHistory",
+          "plural": "EmployeeDepartmentHistories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "EmployeePayHistory": {
+      "source": {
+        "object": "HumanResources.EmployeePayHistory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "RateChangeDate",
+          "primary-key": true
+        },
+        {
+          "name": "Rate",
+          "primary-key": false
+        },
+        {
+          "name": "PayFrequency",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "EmployeePayHistory",
+          "plural": "EmployeePayHistories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Illustration": {
+      "source": {
+        "object": "Production.Illustration",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "IllustrationID",
+          "primary-key": true
+        },
+        {
+          "name": "Diagram",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Illustration",
+          "plural": "Illustrations"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "JobCandidate": {
+      "source": {
+        "object": "HumanResources.JobCandidate",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "JobCandidateID",
+          "primary-key": true
+        },
+        {
+          "name": "BusinessEntityID",
+          "primary-key": false
+        },
+        {
+          "name": "Resume",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "JobCandidate",
+          "plural": "JobCandidates"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Location": {
+      "source": {
+        "object": "Production.Location",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "LocationID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "CostRate",
+          "primary-key": false
+        },
+        {
+          "name": "Availability",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Location",
+          "plural": "Locations"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Password": {
+      "source": {
+        "object": "Person.Password",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "PasswordHash",
+          "primary-key": false
+        },
+        {
+          "name": "PasswordSalt",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Password",
+          "plural": "Passwords"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Person": {
+      "source": {
+        "object": "Person.Person",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "PersonType",
+          "primary-key": false
+        },
+        {
+          "name": "NameStyle",
+          "primary-key": false
+        },
+        {
+          "name": "Title",
+          "primary-key": false
+        },
+        {
+          "name": "FirstName",
+          "primary-key": false
+        },
+        {
+          "name": "MiddleName",
+          "primary-key": false
+        },
+        {
+          "name": "LastName",
+          "primary-key": false
+        },
+        {
+          "name": "Suffix",
+          "primary-key": false
+        },
+        {
+          "name": "EmailPromotion",
+          "primary-key": false
+        },
+        {
+          "name": "AdditionalContactInfo",
+          "primary-key": false
+        },
+        {
+          "name": "Demographics",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Person",
+          "plural": "People"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "PersonCreditCard": {
+      "source": {
+        "object": "Sales.PersonCreditCard",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "CreditCardID",
+          "primary-key": true
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "PersonCreditCard",
+          "plural": "PersonCreditCards"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "PersonPhone": {
+      "source": {
+        "object": "Person.PersonPhone",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "PhoneNumber",
+          "primary-key": true
+        },
+        {
+          "name": "PhoneNumberTypeID",
+          "primary-key": true
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "PersonPhone",
+          "plural": "PersonPhones"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "PhoneNumberType": {
+      "source": {
+        "object": "Person.PhoneNumberType",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "PhoneNumberTypeID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "PhoneNumberType",
+          "plural": "PhoneNumberTypes"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Product": {
+      "source": {
+        "object": "Production.Product",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ProductNumber",
+          "primary-key": false
+        },
+        {
+          "name": "MakeFlag",
+          "primary-key": false
+        },
+        {
+          "name": "FinishedGoodsFlag",
+          "primary-key": false
+        },
+        {
+          "name": "Color",
+          "primary-key": false
+        },
+        {
+          "name": "SafetyStockLevel",
+          "primary-key": false
+        },
+        {
+          "name": "ReorderPoint",
+          "primary-key": false
+        },
+        {
+          "name": "StandardCost",
+          "primary-key": false
+        },
+        {
+          "name": "ListPrice",
+          "primary-key": false
+        },
+        {
+          "name": "Size",
+          "primary-key": false
+        },
+        {
+          "name": "SizeUnitMeasureCode",
+          "primary-key": false
+        },
+        {
+          "name": "WeightUnitMeasureCode",
+          "primary-key": false
+        },
+        {
+          "name": "Weight",
+          "primary-key": false
+        },
+        {
+          "name": "DaysToManufacture",
+          "primary-key": false
+        },
+        {
+          "name": "ProductLine",
+          "primary-key": false
+        },
+        {
+          "name": "Class",
+          "primary-key": false
+        },
+        {
+          "name": "Style",
+          "primary-key": false
+        },
+        {
+          "name": "ProductSubcategoryID",
+          "primary-key": false
+        },
+        {
+          "name": "ProductModelID",
+          "primary-key": false
+        },
+        {
+          "name": "SellStartDate",
+          "primary-key": false
+        },
+        {
+          "name": "SellEndDate",
+          "primary-key": false
+        },
+        {
+          "name": "DiscontinuedDate",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Product",
+          "plural": "Products"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductCategory": {
+      "source": {
+        "object": "Production.ProductCategory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductCategoryID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductCategory",
+          "plural": "ProductCategories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductCostHistory": {
+      "source": {
+        "object": "Production.ProductCostHistory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductID",
+          "primary-key": true
+        },
+        {
+          "name": "StartDate",
+          "primary-key": true
+        },
+        {
+          "name": "EndDate",
+          "primary-key": false
+        },
+        {
+          "name": "StandardCost",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductCostHistory",
+          "plural": "ProductCostHistories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductDescription": {
+      "source": {
+        "object": "Production.ProductDescription",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductDescriptionID",
+          "primary-key": true
+        },
+        {
+          "name": "Description",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductDescription",
+          "plural": "ProductDescriptions"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductInventory": {
+      "source": {
+        "object": "Production.ProductInventory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductID",
+          "primary-key": true
+        },
+        {
+          "name": "LocationID",
+          "primary-key": true
+        },
+        {
+          "name": "Shelf",
+          "primary-key": false
+        },
+        {
+          "name": "Bin",
+          "primary-key": false
+        },
+        {
+          "name": "Quantity",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductInventory",
+          "plural": "ProductInventories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductListPriceHistory": {
+      "source": {
+        "object": "Production.ProductListPriceHistory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductID",
+          "primary-key": true
+        },
+        {
+          "name": "StartDate",
+          "primary-key": true
+        },
+        {
+          "name": "EndDate",
+          "primary-key": false
+        },
+        {
+          "name": "ListPrice",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductListPriceHistory",
+          "plural": "ProductListPriceHistories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductModel": {
+      "source": {
+        "object": "Production.ProductModel",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductModelID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "CatalogDescription",
+          "primary-key": false
+        },
+        {
+          "name": "Instructions",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductModel",
+          "plural": "ProductModels"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductModelIllustration": {
+      "source": {
+        "object": "Production.ProductModelIllustration",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductModelID",
+          "primary-key": true
+        },
+        {
+          "name": "IllustrationID",
+          "primary-key": true
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductModelIllustration",
+          "plural": "ProductModelIllustrations"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductModelProductDescriptionCulture": {
+      "source": {
+        "object": "Production.ProductModelProductDescriptionCulture",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductModelID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductDescriptionID",
+          "primary-key": true
+        },
+        {
+          "name": "CultureID",
+          "primary-key": true
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductModelProductDescriptionCulture",
+          "plural": "ProductModelProductDescriptionCultures"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductPhoto": {
+      "source": {
+        "object": "Production.ProductPhoto",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductPhotoID",
+          "primary-key": true
+        },
+        {
+          "name": "ThumbNailPhoto",
+          "primary-key": false
+        },
+        {
+          "name": "ThumbnailPhotoFileName",
+          "primary-key": false
+        },
+        {
+          "name": "LargePhoto",
+          "primary-key": false
+        },
+        {
+          "name": "LargePhotoFileName",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductPhoto",
+          "plural": "ProductPhotos"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductProductPhoto": {
+      "source": {
+        "object": "Production.ProductProductPhoto",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductPhotoID",
+          "primary-key": true
+        },
+        {
+          "name": "Primary",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductProductPhoto",
+          "plural": "ProductProductPhotos"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductReview": {
+      "source": {
+        "object": "Production.ProductReview",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductReviewID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductID",
+          "primary-key": false
+        },
+        {
+          "name": "ReviewerName",
+          "primary-key": false
+        },
+        {
+          "name": "ReviewDate",
+          "primary-key": false
+        },
+        {
+          "name": "EmailAddress",
+          "primary-key": false
+        },
+        {
+          "name": "Rating",
+          "primary-key": false
+        },
+        {
+          "name": "Comments",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductReview",
+          "plural": "ProductReviews"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductSubcategory": {
+      "source": {
+        "object": "Production.ProductSubcategory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductSubcategoryID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductCategoryID",
+          "primary-key": false
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductSubcategory",
+          "plural": "ProductSubcategories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ProductVendor": {
+      "source": {
+        "object": "Purchasing.ProductVendor",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ProductID",
+          "primary-key": true
+        },
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "AverageLeadTime",
+          "primary-key": false
+        },
+        {
+          "name": "StandardPrice",
+          "primary-key": false
+        },
+        {
+          "name": "LastReceiptCost",
+          "primary-key": false
+        },
+        {
+          "name": "LastReceiptDate",
+          "primary-key": false
+        },
+        {
+          "name": "MinOrderQty",
+          "primary-key": false
+        },
+        {
+          "name": "MaxOrderQty",
+          "primary-key": false
+        },
+        {
+          "name": "OnOrderQty",
+          "primary-key": false
+        },
+        {
+          "name": "UnitMeasureCode",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ProductVendor",
+          "plural": "ProductVendors"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "PurchaseOrderDetail": {
+      "source": {
+        "object": "Purchasing.PurchaseOrderDetail",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "PurchaseOrderID",
+          "primary-key": true
+        },
+        {
+          "name": "PurchaseOrderDetailID",
+          "primary-key": true
+        },
+        {
+          "name": "DueDate",
+          "primary-key": false
+        },
+        {
+          "name": "OrderQty",
+          "primary-key": false
+        },
+        {
+          "name": "ProductID",
+          "primary-key": false
+        },
+        {
+          "name": "UnitPrice",
+          "primary-key": false
+        },
+        {
+          "name": "LineTotal",
+          "primary-key": false
+        },
+        {
+          "name": "ReceivedQty",
+          "primary-key": false
+        },
+        {
+          "name": "RejectedQty",
+          "primary-key": false
+        },
+        {
+          "name": "StockedQty",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "PurchaseOrderDetail",
+          "plural": "PurchaseOrderDetails"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "PurchaseOrderHeader": {
+      "source": {
+        "object": "Purchasing.PurchaseOrderHeader",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "PurchaseOrderID",
+          "primary-key": true
+        },
+        {
+          "name": "RevisionNumber",
+          "primary-key": false
+        },
+        {
+          "name": "Status",
+          "primary-key": false
+        },
+        {
+          "name": "EmployeeID",
+          "primary-key": false
+        },
+        {
+          "name": "VendorID",
+          "primary-key": false
+        },
+        {
+          "name": "ShipMethodID",
+          "primary-key": false
+        },
+        {
+          "name": "OrderDate",
+          "primary-key": false
+        },
+        {
+          "name": "ShipDate",
+          "primary-key": false
+        },
+        {
+          "name": "SubTotal",
+          "primary-key": false
+        },
+        {
+          "name": "TaxAmt",
+          "primary-key": false
+        },
+        {
+          "name": "Freight",
+          "primary-key": false
+        },
+        {
+          "name": "TotalDue",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "PurchaseOrderHeader",
+          "plural": "PurchaseOrderHeaders"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SalesOrderDetail": {
+      "source": {
+        "object": "Sales.SalesOrderDetail",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "SalesOrderID",
+          "primary-key": true
+        },
+        {
+          "name": "SalesOrderDetailID",
+          "primary-key": true
+        },
+        {
+          "name": "CarrierTrackingNumber",
+          "primary-key": false
+        },
+        {
+          "name": "OrderQty",
+          "primary-key": false
+        },
+        {
+          "name": "ProductID",
+          "primary-key": false
+        },
+        {
+          "name": "SpecialOfferID",
+          "primary-key": false
+        },
+        {
+          "name": "UnitPrice",
+          "primary-key": false
+        },
+        {
+          "name": "UnitPriceDiscount",
+          "primary-key": false
+        },
+        {
+          "name": "LineTotal",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SalesOrderDetail",
+          "plural": "SalesOrderDetails"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SalesOrderHeader": {
+      "source": {
+        "object": "Sales.SalesOrderHeader",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "SalesOrderID",
+          "primary-key": true
+        },
+        {
+          "name": "RevisionNumber",
+          "primary-key": false
+        },
+        {
+          "name": "OrderDate",
+          "primary-key": false
+        },
+        {
+          "name": "DueDate",
+          "primary-key": false
+        },
+        {
+          "name": "ShipDate",
+          "primary-key": false
+        },
+        {
+          "name": "Status",
+          "primary-key": false
+        },
+        {
+          "name": "OnlineOrderFlag",
+          "primary-key": false
+        },
+        {
+          "name": "SalesOrderNumber",
+          "primary-key": false
+        },
+        {
+          "name": "PurchaseOrderNumber",
+          "primary-key": false
+        },
+        {
+          "name": "AccountNumber",
+          "primary-key": false
+        },
+        {
+          "name": "CustomerID",
+          "primary-key": false
+        },
+        {
+          "name": "SalesPersonID",
+          "primary-key": false
+        },
+        {
+          "name": "TerritoryID",
+          "primary-key": false
+        },
+        {
+          "name": "BillToAddressID",
+          "primary-key": false
+        },
+        {
+          "name": "ShipToAddressID",
+          "primary-key": false
+        },
+        {
+          "name": "ShipMethodID",
+          "primary-key": false
+        },
+        {
+          "name": "CreditCardID",
+          "primary-key": false
+        },
+        {
+          "name": "CreditCardApprovalCode",
+          "primary-key": false
+        },
+        {
+          "name": "CurrencyRateID",
+          "primary-key": false
+        },
+        {
+          "name": "SubTotal",
+          "primary-key": false
+        },
+        {
+          "name": "TaxAmt",
+          "primary-key": false
+        },
+        {
+          "name": "Freight",
+          "primary-key": false
+        },
+        {
+          "name": "TotalDue",
+          "primary-key": false
+        },
+        {
+          "name": "Comment",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SalesOrderHeader",
+          "plural": "SalesOrderHeaders"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SalesOrderHeaderSalesReason": {
+      "source": {
+        "object": "Sales.SalesOrderHeaderSalesReason",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "SalesOrderID",
+          "primary-key": true
+        },
+        {
+          "name": "SalesReasonID",
+          "primary-key": true
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SalesOrderHeaderSalesReason",
+          "plural": "SalesOrderHeaderSalesReasons"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SalesPerson": {
+      "source": {
+        "object": "Sales.SalesPerson",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "TerritoryID",
+          "primary-key": false
+        },
+        {
+          "name": "SalesQuota",
+          "primary-key": false
+        },
+        {
+          "name": "Bonus",
+          "primary-key": false
+        },
+        {
+          "name": "CommissionPct",
+          "primary-key": false
+        },
+        {
+          "name": "SalesYTD",
+          "primary-key": false
+        },
+        {
+          "name": "SalesLastYear",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SalesPerson",
+          "plural": "SalesPeople"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SalesPersonQuotaHistory": {
+      "source": {
+        "object": "Sales.SalesPersonQuotaHistory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "QuotaDate",
+          "primary-key": true
+        },
+        {
+          "name": "SalesQuota",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SalesPersonQuotaHistory",
+          "plural": "SalesPersonQuotaHistories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SalesReason": {
+      "source": {
+        "object": "Sales.SalesReason",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "SalesReasonID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ReasonType",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SalesReason",
+          "plural": "SalesReasons"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SalesTaxRate": {
+      "source": {
+        "object": "Sales.SalesTaxRate",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "SalesTaxRateID",
+          "primary-key": true
+        },
+        {
+          "name": "StateProvinceID",
+          "primary-key": false
+        },
+        {
+          "name": "TaxType",
+          "primary-key": false
+        },
+        {
+          "name": "TaxRate",
+          "primary-key": false
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SalesTaxRate",
+          "plural": "SalesTaxRates"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SalesTerritory": {
+      "source": {
+        "object": "Sales.SalesTerritory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "TerritoryID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "CountryRegionCode",
+          "primary-key": false
+        },
+        {
+          "name": "Group",
+          "primary-key": false
+        },
+        {
+          "name": "SalesYTD",
+          "primary-key": false
+        },
+        {
+          "name": "SalesLastYear",
+          "primary-key": false
+        },
+        {
+          "name": "CostYTD",
+          "primary-key": false
+        },
+        {
+          "name": "CostLastYear",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SalesTerritory",
+          "plural": "SalesTerritories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SalesTerritoryHistory": {
+      "source": {
+        "object": "Sales.SalesTerritoryHistory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "TerritoryID",
+          "primary-key": true
+        },
+        {
+          "name": "StartDate",
+          "primary-key": true
+        },
+        {
+          "name": "EndDate",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SalesTerritoryHistory",
+          "plural": "SalesTerritoryHistories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ScrapReason": {
+      "source": {
+        "object": "Production.ScrapReason",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ScrapReasonID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ScrapReason",
+          "plural": "ScrapReasons"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Shift": {
+      "source": {
+        "object": "HumanResources.Shift",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ShiftID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "StartTime",
+          "primary-key": false
+        },
+        {
+          "name": "EndTime",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Shift",
+          "plural": "Shifts"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ShipMethod": {
+      "source": {
+        "object": "Purchasing.ShipMethod",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ShipMethodID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ShipBase",
+          "primary-key": false
+        },
+        {
+          "name": "ShipRate",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ShipMethod",
+          "plural": "ShipMethods"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "ShoppingCartItem": {
+      "source": {
+        "object": "Sales.ShoppingCartItem",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "ShoppingCartItemID",
+          "primary-key": true
+        },
+        {
+          "name": "ShoppingCartID",
+          "primary-key": false
+        },
+        {
+          "name": "Quantity",
+          "primary-key": false
+        },
+        {
+          "name": "ProductID",
+          "primary-key": false
+        },
+        {
+          "name": "DateCreated",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "ShoppingCartItem",
+          "plural": "ShoppingCartItems"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SpecialOffer": {
+      "source": {
+        "object": "Sales.SpecialOffer",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "SpecialOfferID",
+          "primary-key": true
+        },
+        {
+          "name": "Description",
+          "primary-key": false
+        },
+        {
+          "name": "DiscountPct",
+          "primary-key": false
+        },
+        {
+          "name": "Type",
+          "primary-key": false
+        },
+        {
+          "name": "Category",
+          "primary-key": false
+        },
+        {
+          "name": "StartDate",
+          "primary-key": false
+        },
+        {
+          "name": "EndDate",
+          "primary-key": false
+        },
+        {
+          "name": "MinQty",
+          "primary-key": false
+        },
+        {
+          "name": "MaxQty",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SpecialOffer",
+          "plural": "SpecialOffers"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "SpecialOfferProduct": {
+      "source": {
+        "object": "Sales.SpecialOfferProduct",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "SpecialOfferID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductID",
+          "primary-key": true
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "SpecialOfferProduct",
+          "plural": "SpecialOfferProducts"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "StateProvince": {
+      "source": {
+        "object": "Person.StateProvince",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "StateProvinceID",
+          "primary-key": true
+        },
+        {
+          "name": "StateProvinceCode",
+          "primary-key": false
+        },
+        {
+          "name": "CountryRegionCode",
+          "primary-key": false
+        },
+        {
+          "name": "IsOnlyStateProvinceFlag",
+          "primary-key": false
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "TerritoryID",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "StateProvince",
+          "plural": "StateProvinces"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Store": {
+      "source": {
+        "object": "Sales.Store",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "SalesPersonID",
+          "primary-key": false
+        },
+        {
+          "name": "Demographics",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Store",
+          "plural": "Stores"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "TransactionHistory": {
+      "source": {
+        "object": "Production.TransactionHistory",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "TransactionID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductID",
+          "primary-key": false
+        },
+        {
+          "name": "ReferenceOrderID",
+          "primary-key": false
+        },
+        {
+          "name": "ReferenceOrderLineID",
+          "primary-key": false
+        },
+        {
+          "name": "TransactionDate",
+          "primary-key": false
+        },
+        {
+          "name": "TransactionType",
+          "primary-key": false
+        },
+        {
+          "name": "Quantity",
+          "primary-key": false
+        },
+        {
+          "name": "ActualCost",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "TransactionHistory",
+          "plural": "TransactionHistories"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "TransactionHistoryArchive": {
+      "source": {
+        "object": "Production.TransactionHistoryArchive",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "TransactionID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductID",
+          "primary-key": false
+        },
+        {
+          "name": "ReferenceOrderID",
+          "primary-key": false
+        },
+        {
+          "name": "ReferenceOrderLineID",
+          "primary-key": false
+        },
+        {
+          "name": "TransactionDate",
+          "primary-key": false
+        },
+        {
+          "name": "TransactionType",
+          "primary-key": false
+        },
+        {
+          "name": "Quantity",
+          "primary-key": false
+        },
+        {
+          "name": "ActualCost",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "TransactionHistoryArchive",
+          "plural": "TransactionHistoryArchives"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "UnitMeasure": {
+      "source": {
+        "object": "Production.UnitMeasure",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "UnitMeasureCode",
+          "primary-key": true
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "UnitMeasure",
+          "plural": "UnitMeasures"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "vAdditionalContactInfo": {
+      "source": {
+        "object": "Person.vAdditionalContactInfo",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": false
+        },
+        {
+          "name": "FirstName",
+          "primary-key": false
+        },
+        {
+          "name": "MiddleName",
+          "primary-key": false
+        },
+        {
+          "name": "LastName",
+          "primary-key": false
+        },
+        {
+          "name": "TelephoneNumber",
+          "primary-key": false
+        },
+        {
+          "name": "TelephoneSpecialInstructions",
+          "primary-key": false
+        },
+        {
+          "name": "Street",
+          "primary-key": false
+        },
+        {
+          "name": "City",
+          "primary-key": false
+        },
+        {
+          "name": "StateProvince",
+          "primary-key": false
+        },
+        {
+          "name": "PostalCode",
+          "primary-key": false
+        },
+        {
+          "name": "CountryRegion",
+          "primary-key": false
+        },
+        {
+          "name": "HomeAddressSpecialInstructions",
+          "primary-key": false
+        },
+        {
+          "name": "EMailAddress",
+          "primary-key": false
+        },
+        {
+          "name": "EMailSpecialInstructions",
+          "primary-key": false
+        },
+        {
+          "name": "EMailTelephoneNumber",
+          "primary-key": false
+        },
+        {
+          "name": "rowguid",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "vAdditionalContactInfo",
+          "plural": "vAdditionalContactInfos"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "Vendor": {
+      "source": {
+        "object": "Purchasing.Vendor",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "BusinessEntityID",
+          "primary-key": true
+        },
+        {
+          "name": "AccountNumber",
+          "primary-key": false
+        },
+        {
+          "name": "Name",
+          "primary-key": false
+        },
+        {
+          "name": "CreditRating",
+          "primary-key": false
+        },
+        {
+          "name": "PreferredVendorStatus",
+          "primary-key": false
+        },
+        {
+          "name": "ActiveFlag",
+          "primary-key": false
+        },
+        {
+          "name": "PurchasingWebServiceURL",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Vendor",
+          "plural": "Vendors"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "WorkOrder": {
+      "source": {
+        "object": "Production.WorkOrder",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "WorkOrderID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductID",
+          "primary-key": false
+        },
+        {
+          "name": "OrderQty",
+          "primary-key": false
+        },
+        {
+          "name": "StockedQty",
+          "primary-key": false
+        },
+        {
+          "name": "ScrappedQty",
+          "primary-key": false
+        },
+        {
+          "name": "StartDate",
+          "primary-key": false
+        },
+        {
+          "name": "EndDate",
+          "primary-key": false
+        },
+        {
+          "name": "DueDate",
+          "primary-key": false
+        },
+        {
+          "name": "ScrapReasonID",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "WorkOrder",
+          "plural": "WorkOrders"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    },
+    "WorkOrderRouting": {
+      "source": {
+        "object": "Production.WorkOrderRouting",
+        "type": "table"
+      },
+      "fields": [
+        {
+          "name": "WorkOrderID",
+          "primary-key": true
+        },
+        {
+          "name": "ProductID",
+          "primary-key": true
+        },
+        {
+          "name": "OperationSequence",
+          "primary-key": true
+        },
+        {
+          "name": "LocationID",
+          "primary-key": false
+        },
+        {
+          "name": "ScheduledStartDate",
+          "primary-key": false
+        },
+        {
+          "name": "ScheduledEndDate",
+          "primary-key": false
+        },
+        {
+          "name": "ActualStartDate",
+          "primary-key": false
+        },
+        {
+          "name": "ActualEndDate",
+          "primary-key": false
+        },
+        {
+          "name": "ActualResourceHrs",
+          "primary-key": false
+        },
+        {
+          "name": "PlannedCost",
+          "primary-key": false
+        },
+        {
+          "name": "ActualCost",
+          "primary-key": false
+        },
+        {
+          "name": "ModifiedDate",
+          "primary-key": false
+        }
+      ],
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "WorkOrderRouting",
+          "plural": "WorkOrderRoutings"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "*"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{FCAC0A61-2D94-40A6-B27E-7BA7C6DE513A}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		.gitattributes = .gitattributes
+		.gitignore = .gitignore
+		README.md = README.md
+		LICENSE = LICENSE
+		global.json = global.json
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KiotaClient", "KiotaClient\KiotaClient.csproj", "{DC8BF65F-EA56-42A3-999F-3D07396F2FD5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DC8BF65F-EA56-42A3-999F-3D07396F2FD5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC8BF65F-EA56-42A3-999F-3D07396F2FD5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC8BF65F-EA56-42A3-999F-3D07396F2FD5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC8BF65F-EA56-42A3-999F-3D07396F2FD5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
